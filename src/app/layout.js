@@ -7,8 +7,8 @@ import { LogIn } from "lucide-react";
 import { MenuUsuario } from "@/components/MenuUsuario";
 import { CartProvider } from "@/components/carrito/CartProvider";
 import { CartBadge } from "@/components/carrito/CartBadge";
-import { RegistrarSW } from "@/components/RegistrarSW";
-import { AvisoSinConexion } from "@/components/AvisoSinConexion";
+import { RegistrarServiceWorker } from "@/components/service-worker/RegistrarServiceWorker";
+import { AvisoSinConexion } from "@/components/service-worker/AvisoSinConexion";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -146,7 +146,7 @@ export default function RootLayout({ children }) {
           </div>
         </footer>
         </CartProvider>
-        <RegistrarSW />
+        <RegistrarServiceWorker />
         <AvisoSinConexion />
 
       </body>

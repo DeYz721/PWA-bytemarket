@@ -2,10 +2,11 @@
 // Sin internet permite ver el inicio, el catálogo, algunas fichas de producto y el
 // configurador completo (sus productos vienen dentro de la página guardada).
 //
-// Solo se registra en producción (npm run build && npm start); ver RegistrarSW.js.
+// Solo se registra en producción (npm run build && npm start) y en sitios seguros
+// (HTTPS o localhost); ver src/components/service-worker/RegistrarServiceWorker.js.
 // Al cambiar este archivo, sube VERSION para que se borren las cachés anteriores.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_PAGINAS = `bm-paginas-${VERSION}`;
 const CACHE_ESTATICOS = `bm-estaticos-${VERSION}`;
 const CACHE_IMAGENES = `bm-imagenes-${VERSION}`;
@@ -116,7 +117,7 @@ self.addEventListener("fetch", (evento) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // Supabase y otros sitios van directo
-  if (SIN_CACHE.test(url.pathname) || url.pathname === "/sw.js") return;
+  if (SIN_CACHE.test(url.pathname) || url.pathname === "/service-worker.js") return;
 
   // Datos de las navegaciones internas de Next (RSC). No se guardan: sin red fallan,
   // Next recarga la página completa y esa carga sí se responde desde la caché.

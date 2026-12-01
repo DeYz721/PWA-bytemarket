@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, ShoppingCart } from "lucide-react";
+import { Check, Heart, ShoppingCart } from "lucide-react";
 import { useCart } from "@/components/carrito/CartProvider";
 
 export function AddToCartButton({ producto }) {
@@ -26,19 +26,19 @@ export function AddToCartButton({ producto }) {
           type="button"
           onClick={agregarProducto}
           disabled={cargando || ocupado || Number(producto.existencias) < 1}
-          className="flex-1 rounded-lg bg-emerald-700 py-3 font-semibold text-white transition-colors hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded-lg bg-marca-700 py-3 font-semibold text-white transition-colors hover:bg-marca-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="inline-flex items-center justify-center gap-2">
             {agregado ? <Check size={18} /> : <ShoppingCart size={18} />}
             {cargando ? "Cargando carrito…" : ocupado ? "Agregando…" : agregado ? "Agregado al carrito" : "Agregar al carrito"}
           </span>
         </button>
-        <button aria-label="Agregar a favoritos" className="rounded-lg border border-zinc-700 px-4 py-3 transition-colors hover:border-emerald-500">
-          ❤️
+        <button aria-label="Agregar a favoritos" className="rounded-lg border border-zinc-700 px-4 py-3 text-zinc-300 transition-colors hover:border-marca-500 hover:text-marca-400">
+          <Heart size={18} />
         </button>
       </div>
       {agregado && (
-        <Link href="/carrito" className="mt-2 inline-block text-sm font-medium text-emerald-400 hover:text-emerald-300">
+        <Link href="/carrito" className="mt-2 inline-block text-sm font-medium text-marca-400 hover:text-marca-300">
           Ver carrito
         </Link>
       )}

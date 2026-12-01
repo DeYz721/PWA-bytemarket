@@ -3,10 +3,12 @@
 //   - lista          1. lista numerada    **negritas**   *cursivas*
 // Se convierte a elementos de React (sin HTML crudo), así que es seguro.
 
+import { Lightbulb } from "lucide-react";
+
 function enLinea(texto) {
   const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return partes.map((parte, i) => {
-    if (parte.startsWith("**") && parte.endsWith("**")) return <strong key={i} className="font-semibold text-gray-900">{parte.slice(2, -2)}</strong>;
+    if (parte.startsWith("**") && parte.endsWith("**")) return <strong key={i} className="font-semibold text-white">{parte.slice(2, -2)}</strong>;
     if (parte.startsWith("*") && parte.endsWith("*") && parte.length > 2) return <em key={i}>{parte.slice(1, -1)}</em>;
     return parte;
   });
@@ -42,28 +44,29 @@ function leerBloques(texto) {
 
 export function TextoConFormato({ texto }) {
   return (
-    <div className="space-y-4 leading-relaxed text-gray-700">
+    <div className="space-y-4 leading-relaxed text-zinc-300">
       {leerBloques(texto ?? "").map((b, i) => {
         switch (b.tipo) {
           case "h2":
-            return <h2 key={i} className="pt-4 text-2xl font-bold text-gray-900">{enLinea(b.texto)}</h2>;
+            return <h2 key={i} className="pt-4 text-2xl font-bold text-white">{enLinea(b.texto)}</h2>;
           case "h3":
-            return <h3 key={i} className="pt-2 text-lg font-semibold text-gray-900">{enLinea(b.texto)}</h3>;
+            return <h3 key={i} className="pt-2 text-lg font-semibold text-white">{enLinea(b.texto)}</h3>;
           case "consejo":
             return (
-              <p key={i} className="rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-emerald-900">
-                💡 {enLinea(b.texto)}
+              <p key={i} className="flex gap-3 rounded-lg border-l-4 border-marca-500 bg-marca-950/60 px-4 py-3 text-marca-100">
+                <Lightbulb size={18} className="mt-1 shrink-0 text-marca-400" aria-hidden="true" />
+                <span>{enLinea(b.texto)}</span>
               </p>
             );
           case "ul":
             return (
-              <ul key={i} className="list-disc space-y-1.5 pl-6 marker:text-emerald-600">
+              <ul key={i} className="list-disc space-y-1.5 pl-6 marker:text-marca-400">
                 {b.items.map((item, j) => <li key={j}>{enLinea(item)}</li>)}
               </ul>
             );
           case "ol":
             return (
-              <ol key={i} className="list-decimal space-y-1.5 pl-6 marker:font-semibold marker:text-emerald-700">
+              <ol key={i} className="list-decimal space-y-1.5 pl-6 marker:font-semibold marker:text-marca-400">
                 {b.items.map((item, j) => <li key={j}>{enLinea(item)}</li>)}
               </ol>
             );

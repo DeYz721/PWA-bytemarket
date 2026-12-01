@@ -11,7 +11,7 @@ export async function MenuUsuario() {
 
   if (!user) {
     return (
-      <Link href="/login" className="flex items-center gap-1.5 text-sm font-medium hover:text-emerald-200 transition-colors">
+      <Link href="/login" className="flex items-center gap-1.5 text-sm font-medium hover:text-marca-400 transition-colors">
         <LogIn size={19} strokeWidth={1.8} />
         <span className="hidden sm:inline">Iniciar sesión</span>
       </Link>
@@ -26,7 +26,7 @@ export async function MenuUsuario() {
 
   return (
     <div className="flex items-center gap-4">
-      <Link href="/perfil" className="flex items-center gap-1.5 text-sm hover:text-emerald-200 transition-colors" aria-label="Mi perfil">
+      <Link href="/perfil" className="flex items-center gap-1.5 text-sm hover:text-marca-400 transition-colors" aria-label="Mi perfil">
         <UserRound size={20} strokeWidth={1.8} />
         <span className="hidden max-w-28 truncate sm:inline">{nombre}</span>
       </Link>
@@ -34,7 +34,7 @@ export async function MenuUsuario() {
       {esAdmin && (
         <Link
           href="/admin"
-          className="flex items-center gap-2 rounded-md bg-emerald-900 px-3 py-2 text-xs font-semibold hover:bg-emerald-800 transition-colors"
+          className="flex items-center gap-2 rounded-md bg-marca-700 px-3 py-2 text-xs font-semibold text-white hover:bg-marca-600 transition-colors"
         >
           <ShieldCheck size={16} strokeWidth={1.8} />
           <span className="hidden sm:inline">Admin</span>
@@ -42,7 +42,7 @@ export async function MenuUsuario() {
       )}
 
       <form action={cerrarSesion}>
-        <button type="submit" className="flex items-center hover:text-emerald-200 transition-colors" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <button type="submit" className="flex items-center hover:text-marca-400 transition-colors" aria-label="Cerrar sesión" title="Cerrar sesión">
           <LogOut size={19} strokeWidth={1.8} />
         </button>
       </form>

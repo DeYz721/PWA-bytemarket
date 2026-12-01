@@ -174,9 +174,9 @@ export function ConfiguradorInteractivo({ productos }) {
           else if (!opciones.length) textoVacio = filtrada ? "No hay opciones compatibles con esta tarjeta madre" : "No hay productos disponibles en esta categoría";
 
           return (
-            <section key={slot.tipo} className={`rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition sm:p-6 ${bloqueado ? "opacity-60" : "hover:border-emerald-700"}`}>
+            <section key={slot.tipo} className={`rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition sm:p-6 ${bloqueado ? "opacity-60" : "hover:border-marca-700"}`}>
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-emerald-400">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-marca-400">
                   {producto ? (
                     <ImagenProducto producto={producto} sizes="48px" className="p-1">
                       <IconoCategoria size={26} strokeWidth={1.7} />
@@ -187,7 +187,7 @@ export function ConfiguradorInteractivo({ productos }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold tracking-wide text-emerald-400">PIEZA {String(indice + 1).padStart(2, "0")}</span>
+                    <span className="text-xs font-semibold tracking-wide text-marca-400">PIEZA {String(indice + 1).padStart(2, "0")}</span>
                     <span className="text-xs text-zinc-500">{disponibles}</span>
                   </div>
                   <h3 className="mt-1 text-lg font-semibold text-white">{slot.label}</h3>
@@ -199,7 +199,7 @@ export function ConfiguradorInteractivo({ productos }) {
                     value={producto?.id ?? ""}
                     onChange={(evento) => cambiarSeleccion(slot.tipo, evento.target.value)}
                     disabled={bloqueado}
-                    className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-3 text-sm text-white outline-none transition focus:border-emerald-500 disabled:cursor-not-allowed sm:max-w-xl"
+                    className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-3 text-sm text-white outline-none transition focus:border-marca-500 disabled:cursor-not-allowed sm:max-w-xl"
                   >
                     <option value="">{textoVacio}</option>
                     {opciones.map((opcion) => (
@@ -211,11 +211,11 @@ export function ConfiguradorInteractivo({ productos }) {
                   {producto && (
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm text-zinc-400">{producto.existencias} en existencia · {producto.nombre}</p>
-                      <Link href={`/producto?id=${producto.id}`} className="text-sm font-medium text-emerald-400 hover:text-emerald-300">Ver detalle</Link>
+                      <Link href={`/producto?id=${producto.id}`} className="text-sm font-medium text-marca-400 hover:text-marca-300">Ver detalle</Link>
                     </div>
                   )}
                 </div>
-                {producto && <Check aria-label="Seleccionado" size={20} className="mt-1 shrink-0 text-emerald-400" />}
+                {producto && <Check aria-label="Seleccionado" size={20} className="mt-1 shrink-0 text-marca-400" />}
               </div>
             </section>
           );
@@ -235,11 +235,11 @@ export function ConfiguradorInteractivo({ productos }) {
             <span>{cantidad} de {slots.length} piezas</span><span>{porcentaje}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
-            <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${porcentaje}%` }} />
+            <div className="h-full rounded-full bg-marca-500 transition-all" style={{ width: `${porcentaje}%` }} />
           </div>
         </div>
 
-        <div className={`mt-5 rounded-xl border p-4 text-sm ${problemas.length ? "border-amber-900 bg-amber-950/40 text-amber-200" : "border-emerald-900 bg-emerald-950/40 text-emerald-200"}`}>
+        <div className={`mt-5 rounded-xl border p-4 text-sm ${problemas.length ? "border-amber-900 bg-amber-950/40 text-amber-200" : "border-marca-900 bg-marca-950/40 text-marca-200"}`}>
           <p className="flex items-center gap-2 font-semibold">
             {problemas.length ? <CircleAlert size={17} /> : <Check size={17} />}
             {problemas.length ? "Revisa la compatibilidad" : cantidad ? "Sin conflictos detectados" : "Listo para comenzar"}
@@ -265,10 +265,10 @@ export function ConfiguradorInteractivo({ productos }) {
 
         <div className="mt-5 flex items-center justify-between border-t border-zinc-800 pt-4">
           <span className="font-semibold">Total estimado</span>
-          <span className="text-xl font-extrabold text-emerald-400">{formatoPrecio.format(total)}</span>
+          <span className="text-xl font-extrabold text-marca-400">{formatoPrecio.format(total)}</span>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-zinc-500">El total se calcula con los precios actuales del catálogo; el resumen todavía no se guarda como pedido.</p>
-        <Link href="/catalogo" className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white transition hover:bg-emerald-600">
+        <Link href="/catalogo" className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-marca-700 px-4 py-3 font-semibold text-white transition hover:bg-marca-600">
           <ShoppingBag size={18} /> Seguir explorando
         </Link>
       </aside>

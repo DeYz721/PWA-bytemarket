@@ -9,7 +9,7 @@ export function CartBadge() {
   return (
     <Link
       href="/carrito"
-      className="relative hover:text-emerald-200 transition-colors"
+      className="relative hover:text-marca-400 transition-colors"
       aria-label={`Carrito, ${cantidadTotal} productos`}
     >
       <ShoppingCart size={21} strokeWidth={1.8} />

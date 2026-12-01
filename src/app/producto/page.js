@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { Check, SearchX } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
 import { ImagenProducto } from "@/components/ImagenProducto";
-import { iconoCategoria } from "@/lib/iconosCategoria";
+import { IconoCategoria } from "@/lib/iconosCategoria";
 import { AddToCartButton } from "@/components/carrito/AddToCartButton";
 
 export default function ProductoPage({ searchParams }) {
@@ -32,7 +33,7 @@ async function DetalleProducto({ searchParams }) {
   if (!producto) return <NoEncontrado />;
 
   const especificaciones = Object.entries(producto.especificaciones ?? {});
-  const IconoCategoria = iconoCategoria(producto.categorias?.identificador_url);
+  const categoria = producto.categorias?.identificador_url;
 
   return (
     <>
@@ -40,9 +41,9 @@ async function DetalleProducto({ searchParams }) {
         className="relative bg-cover bg-center px-6 py-12 sm:py-16"
         style={{ backgroundImage: "url('/banner_pag1.jpg')" }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-emerald-900/75 to-emerald-950/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/90 via-marca-900/75 to-marca-950/50" />
         <div className="relative z-10 mx-auto max-w-7xl">
-          <nav className="mb-6 text-sm text-emerald-100/80">
+          <nav className="mb-6 text-sm text-marca-100/80">
             <Link href="/" className="hover:text-white">Inicio</Link>
             {" / "}
             <Link href="/catalogo" className="hover:text-white">Catálogo</Link>
@@ -56,11 +57,11 @@ async function DetalleProducto({ searchParams }) {
             )}
           </nav>
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-emerald-200">
-              <IconoCategoria size={31} strokeWidth={1.5} />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-marca-200">
+              <IconoCategoria identificador={categoria} size={31} strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium tracking-widest text-emerald-200">{producto.categorias?.nombre ?? "COMPONENTE"}</p>
+              <p className="text-sm font-medium tracking-widest text-marca-200">{producto.categorias?.nombre ?? "COMPONENTE"}</p>
               <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{producto.nombre}</h1>
             </div>
           </div>
@@ -70,25 +71,25 @@ async function DetalleProducto({ searchParams }) {
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-12 sm:py-16 lg:grid-cols-2">
         <div className="flex h-80 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900 lg:h-[28rem]">
           <ImagenProducto producto={producto} sizes="(min-width: 1024px) 50vw, 100vw" className="p-6">
-            <IconoCategoria size={104} strokeWidth={1} className="text-emerald-400" />
+            <IconoCategoria identificador={categoria} size={104} strokeWidth={1} className="text-marca-400" />
           </ImagenProducto>
         </div>
 
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
-          <span className="text-xs font-medium uppercase tracking-wider text-emerald-400">{producto.categorias?.nombre}</span>
+          <span className="text-xs font-medium uppercase tracking-wider text-marca-400">{producto.categorias?.nombre}</span>
           <h2 className="mt-2 text-2xl font-bold">Detalles del producto</h2>
           <p className="mb-6 mt-3 leading-relaxed text-zinc-400">{producto.descripcion}</p>
 
           <div className="mb-4 flex items-baseline gap-3">
-            <p className="text-3xl font-extrabold text-emerald-400">{formatoPrecio.format(producto.precio)}</p>
+            <p className="text-3xl font-extrabold text-marca-400">{formatoPrecio.format(producto.precio)}</p>
             {producto.precio_anterior && (
               <p className="text-lg text-zinc-500 line-through">{formatoPrecio.format(producto.precio_anterior)}</p>
             )}
           </div>
 
           {producto.existencias > 0 ? (
-            <span className="mb-6 inline-block rounded-full border border-emerald-800 bg-emerald-950/60 px-3 py-1 text-xs font-semibold text-emerald-300">
-              ✓ En stock ({producto.existencias} disponibles)
+            <span className="mb-6 inline-block rounded-full border border-marca-800 bg-marca-950/60 px-3 py-1 text-xs font-semibold text-marca-300">
+              <Check size={13} className="mr-1 inline -translate-y-px" />En stock ({producto.existencias} disponibles)
             </span>
           ) : (
             <span className="mb-6 inline-block rounded-full border border-red-900 bg-red-950/60 px-3 py-1 text-xs font-semibold text-red-300">
@@ -120,9 +121,9 @@ async function DetalleProducto({ searchParams }) {
 function NoEncontrado() {
   return (
     <div className="bg-black px-6 py-16 text-center text-white">
-      <p className="mb-4 text-5xl">🔍</p>
+      <SearchX size={44} strokeWidth={1.5} className="mx-auto mb-4 text-zinc-500" />
       <h1 className="mb-2 text-2xl font-bold">Producto no encontrado</h1>
-      <Link href="/catalogo" className="text-emerald-400 hover:underline">Volver al catálogo</Link>
+      <Link href="/catalogo" className="text-marca-400 hover:underline">Volver al catálogo</Link>
     </div>
   );
 }

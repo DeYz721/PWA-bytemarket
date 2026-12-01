@@ -22,7 +22,7 @@ export function NavAdmin() {
             key={e.href}
             href={e.href}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
-              activo ? "bg-emerald-700 text-white" : "text-gray-600 hover:bg-gray-100"
+              activo ? "bg-marca-700 text-white" : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
             }`}
           >
             {e.texto}

@@ -16,10 +16,10 @@ export default function HomePage() {
         className="relative bg-cover bg-center px-6 py-24 text-center"
         style={{ backgroundImage: "url('/banner_pag1.jpg')" }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-emerald-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/80 via-marca-900/50 to-marca-950/20" />
 
         <div className="relative z-10">
-          <p className="text-sm font-medium tracking-widest text-emerald-300">
+          <p className="text-sm font-medium tracking-widest text-marca-300">
             BIENVENIDO A BYTEMARKET
           </p>
 
@@ -35,7 +35,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/catalogo"
-              className="rounded-lg bg-white px-6 py-3 font-semibold text-emerald-900 hover:bg-gray-100">
+              className="rounded-lg bg-white px-6 py-3 font-semibold text-marca-900 hover:bg-gray-100">
               Ver catálogo
             </Link>
 
@@ -73,7 +73,7 @@ export default function HomePage() {
           <div className="mt-8 text-center">
             <Link
               href="/catalogo"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-marca-400 hover:text-marca-300"
             >
               Ver todos los productos <ArrowRight size={17} />
             </Link>
@@ -83,25 +83,25 @@ export default function HomePage() {
 
       {/* Configurador */}
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-700 px-8 py-12 text-center">
+        <div className="rounded-2xl bg-gradient-to-r from-marca-900 to-marca-700 px-8 py-12 text-center">
           <Cpu
             size={36}
             strokeWidth={1.5}
-            className="mx-auto mb-4 text-emerald-300"
+            className="mx-auto mb-4 text-marca-300"
           />
 
           <h2 className="text-2xl font-bold sm:text-3xl">
             ¿No sabes qué componentes elegir?
           </h2>
 
-          <p className="mx-auto my-4 max-w-xl text-emerald-100">
+          <p className="mx-auto my-4 max-w-xl text-marca-100">
             Utiliza nuestro configurador para elegir las piezas
             y verificar su compatibilidad.
           </p>
 
           <Link
             href="/configurador"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-emerald-900 hover:bg-gray-100"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-marca-900 hover:bg-gray-100"
           >
             Ir al configurador <ArrowRight size={18} />
           </Link>
@@ -129,12 +129,12 @@ async function Categorias() {
           <Link
             key={cat.identificador_url}
             href={`/catalogo?cat=${cat.identificador_url}`}
-            className="group rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center transition hover:-translate-y-1 hover:border-emerald-500 hover:shadow-lg"
+            className="group rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center transition hover:-translate-y-1 hover:border-marca-500 hover:shadow-lg"
           >
             <Icono
               size={32}
               strokeWidth={1.5}
-              className="mx-auto mb-4 text-emerald-400"
+              className="mx-auto mb-4 text-marca-400"
             />
             <p className="text-sm font-semibold">
               {cat.nombre}
@@ -169,14 +169,14 @@ async function ProductosDestacados() {
           <Link
             key={prod.id}
             href={`/producto?id=${prod.id}`}
-            className="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition hover:border-emerald-500 hover:shadow-lg"
+            className="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition hover:border-marca-500 hover:shadow-lg"
           >
             <div className="flex h-40 items-center justify-center bg-zinc-800">
               <ImagenProducto producto={prod} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw">
                 <Icono
                   size={65}
                   strokeWidth={1}
-                  className="text-emerald-400 transition group-hover:scale-110"
+                  className="text-marca-400 transition group-hover:scale-110"
                 />
               </ImagenProducto>
             </div>
@@ -184,7 +184,7 @@ async function ProductosDestacados() {
             <div className="p-5">
               <h3 className="font-semibold">{prod.nombre}</h3>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-xl font-bold text-emerald-400">
+                <span className="text-xl font-bold text-marca-400">
                   {formatoPrecio.format(prod.precio)}
                 </span>
                 <ShoppingCart size={19} className="text-gray-400" />

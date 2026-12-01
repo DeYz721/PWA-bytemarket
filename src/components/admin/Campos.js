@@ -1,6 +1,6 @@
 // Campos de formulario reutilizables del panel de administración
 
-const estiloInput = "mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal focus:border-emerald-500 focus:outline-none";
+const estiloInput = "mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal focus:border-marca-500 focus:outline-none";
 
 export function Campo({ etiqueta, ayuda, ...props }) {
   return (
@@ -34,7 +34,7 @@ export function Seleccion({ etiqueta, children, ...props }) {
 export function Casilla({ etiqueta, ...props }) {
   return (
     <label className="flex items-center gap-2 text-sm font-medium text-gray-700">
-      <input type="checkbox" className="h-4 w-4 accent-emerald-700" {...props} />
+      <input type="checkbox" className="h-4 w-4 accent-marca-700" {...props} />
       {etiqueta}
     </label>
   );
@@ -45,7 +45,7 @@ export function BotonGuardar({ enviando }) {
     <button
       type="submit"
       disabled={enviando}
-      className="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+      className="rounded-lg bg-marca-700 px-5 py-2.5 font-semibold text-white hover:bg-marca-800 disabled:opacity-60"
     >
       {enviando ? "Guardando…" : "Guardar"}
     </button>

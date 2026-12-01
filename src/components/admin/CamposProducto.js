@@ -16,11 +16,10 @@ export function CamposProducto({ categorias, producto = {} }) {
         </Seleccion>
       </div>
       <AreaTexto etiqueta="Descripción" name="descripcion" rows={3} defaultValue={producto.descripcion ?? ""} />
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         <Campo etiqueta="Precio *" name="precio" type="number" step="0.01" min="0" required defaultValue={producto.precio} />
         <Campo etiqueta="Precio anterior" name="precio_anterior" type="number" step="0.01" min="0" defaultValue={producto.precio_anterior ?? ""} ayuda="Para mostrarlo tachado" />
         <Campo etiqueta="Existencias" name="existencias" type="number" min="0" defaultValue={producto.existencias ?? 0} />
-        <Campo etiqueta="Emoji" name="emoji" maxLength={8} defaultValue={producto.emoji ?? ""} ayuda="Ej. 🎮" />
       </div>
       <Campo etiqueta="URL de imagen" name="url_imagen" type="url" defaultValue={producto.url_imagen ?? ""} ayuda="Opcional" />
       <AreaTexto

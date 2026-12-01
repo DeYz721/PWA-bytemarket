@@ -54,7 +54,7 @@ export default async function ProductosAdminPage({ searchParams }) {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Productos</h1>
-        <Link href="/admin/productos/nuevo" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">
+        <Link href="/admin/productos/nuevo" className="rounded-lg bg-marca-700 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-800">
           + Agregar producto
         </Link>
       </div>
@@ -90,18 +90,18 @@ export default async function ProductosAdminPage({ searchParams }) {
           <tbody className="divide-y divide-gray-100">
             {(productos ?? []).map((p) => (
               <tr key={p.id} className="hover:bg-gray-50">
-                <td className="px-4 py-3 font-medium">{p.emoji} {p.nombre}</td>
+                <td className="px-4 py-3 font-medium">{p.nombre}</td>
                 <td className="px-4 py-3 text-gray-500">{p.categorias?.nombre}</td>
                 <td className="px-4 py-3 text-right">{formatoPrecio.format(p.precio)}</td>
                 <td className={`px-4 py-3 text-right ${p.existencias <= 5 ? "font-semibold text-orange-600" : ""}`}>{p.existencias}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.activo ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.activo ? "bg-marca-100 text-marca-700" : "bg-gray-100 text-gray-500"}`}>
                     {p.activo ? "Activo" : "Oculto"}
                   </span>
                   {p.destacado && <span className="ml-1 rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-semibold text-yellow-700">Destacado</span>}
                 </td>
                 <td className="space-x-4 px-4 py-3 text-right">
-                  <Link href={`/admin/productos/${p.id}`} className="text-sm font-medium text-emerald-700 hover:underline">Editar</Link>
+                  <Link href={`/admin/productos/${p.id}`} className="text-sm font-medium text-marca-700 hover:underline">Editar</Link>
                   <BotonBorrar accion={borrarProducto} id={p.id} nombre={p.nombre} />
                 </td>
               </tr>
@@ -110,7 +110,7 @@ export default async function ProductosAdminPage({ searchParams }) {
               <tr>
                 <td colSpan={6} className="px-4 py-10 text-center text-gray-400">
                   {fueraDeRango ? (
-                    <>Esta página no existe. <Link href={urlLista({ cat: filtro })} className="text-emerald-700 hover:underline">Ir a la primera página</Link></>
+                    <>Esta página no existe. <Link href={urlLista({ cat: filtro })} className="text-marca-700 hover:underline">Ir a la primera página</Link></>
                   ) : (
                     "No hay productos en esta categoría."
                   )}
@@ -135,11 +135,11 @@ function PestanaCategoria({ href, activa, nombre, cantidad }) {
       aria-current={activa ? "page" : undefined}
       className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
         activa
-          ? "border-emerald-700 bg-emerald-700 text-white"
-          : "border-foreground/25 text-foreground/80 hover:border-emerald-500 hover:text-emerald-500"
+          ? "border-marca-700 bg-marca-700 text-white"
+          : "border-foreground/25 text-foreground/80 hover:border-marca-500 hover:text-marca-500"
       }`}
     >
-      {nombre} <span className={activa ? "text-emerald-100" : "text-foreground/50"}>({cantidad})</span>
+      {nombre} <span className={activa ? "text-marca-100" : "text-foreground/50"}>({cantidad})</span>
     </Link>
   );
 }
@@ -148,7 +148,7 @@ function Paginacion({ pagina, totalPaginas, total, cat }) {
   const primero = Math.min((pagina - 1) * POR_PAGINA + 1, total);
   const ultimo = Math.min(pagina * POR_PAGINA, total);
   const base = "flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium";
-  const normal = `${base} border-foreground/25 text-foreground/80 hover:border-emerald-500 hover:text-emerald-500`;
+  const normal = `${base} border-foreground/25 text-foreground/80 hover:border-marca-500 hover:text-marca-500`;
   const deshabilitado = `${base} cursor-not-allowed border-foreground/10 text-foreground/30`;
 
   return (
@@ -168,7 +168,7 @@ function Paginacion({ pagina, totalPaginas, total, cat }) {
               key={n}
               href={urlLista({ cat, pagina: n })}
               aria-current={n === pagina ? "page" : undefined}
-              className={n === pagina ? `${base} border-emerald-700 bg-emerald-700 text-white` : normal}
+              className={n === pagina ? `${base} border-marca-700 bg-marca-700 text-white` : normal}
             >
               {n}
             </Link>

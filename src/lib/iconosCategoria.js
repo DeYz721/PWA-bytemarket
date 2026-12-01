@@ -15,3 +15,9 @@ const iconos = {
 export function iconoCategoria(identificador) {
   return iconos[identificador] ?? Package;
 }
+
+// Dibuja el ícono de una categoría: <IconoCategoria identificador="gpu" size={24} />
+export function IconoCategoria({ identificador, ...props }) {
+  const Icono = iconos[identificador] ?? Package;
+  return <Icono {...props} />;
+}

@@ -99,7 +99,13 @@ export default function CarritoPage() {
           <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-lg bg-zinc-700 py-3 font-semibold text-zinc-400" title="El proceso de pago aún no está habilitado">
             Pago próximamente
           </button>
-          <p className="mt-3 text-center text-xs leading-relaxed text-zinc-500">Tu carrito se conserva en este navegador. Si iniciaste sesión, también se sincroniza con Supabase.</p>
+          {!cargando && (
+            <p className="mt-3 text-center text-xs leading-relaxed text-zinc-400">
+              {sinSesion
+                ? "Tu carrito se guarda solo en este navegador. Inicia sesión para guardarlo en tu cuenta."
+                : "Tu carrito está guardado en tu cuenta: lo verás en cualquier dispositivo donde inicies sesión."}
+            </p>
+          )}
           <Link href="/catalogo" className="mt-4 block text-center text-sm font-medium text-marca-400 hover:text-marca-300">Seguir comprando</Link>
         </aside>
       </section>

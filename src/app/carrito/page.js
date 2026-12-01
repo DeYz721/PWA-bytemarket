@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { Info, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useCart } from "@/components/carrito/CartProvider";
 import { iconoCategoria } from "@/lib/iconosCategoria";
 import { formatoPrecio } from "@/lib/formato";
@@ -9,7 +9,7 @@ import { FondoBanner } from "@/components/FondoBanner";
 import { ImagenProducto } from "@/components/ImagenProducto";
 
 export default function CarritoPage() {
-  const { items, cargando, error, subtotal, cantidadTotal, cambiarCantidad, quitar } = useCart();
+  const { items, cargando, error, sinSesion, subtotal, cantidadTotal, cambiarCantidad, quitar } = useCart();
   const envio = items.length ? 149 : 0;
 
   return (
@@ -27,6 +27,16 @@ export default function CarritoPage() {
       <section className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:py-14 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {error && <p role="status" className="rounded-xl border border-amber-900 bg-amber-950/40 p-4 text-sm text-amber-200">{error}</p>}
+          {sinSesion && !cargando && (
+            <p className="flex items-start gap-3 rounded-xl border border-amber-900 bg-amber-950/40 p-4 text-sm text-amber-100">
+              <Info size={18} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
+              <span>
+                Tu carrito se guarda solo en este navegador. Para sincronizarlo con tu cuenta y verlo en otros dispositivos,{" "}
+                <Link href="/login" className="font-semibold text-amber-300 underline-offset-2 hover:underline">inicia sesión</Link> o{" "}
+                <Link href="/registro" className="font-semibold text-amber-300 underline-offset-2 hover:underline">crea una cuenta</Link>.
+              </span>
+            </p>
+          )}
 
           {cargando ? (
             <div className="animate-pulse space-y-4">

@@ -38,7 +38,7 @@ export function FormularioLogin() {
         />
       </label>
 
-      {estado?.error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{estado.error}</p>}
+      {estado?.error && <p role="alert" className="rounded-lg border border-red-900 bg-red-950/60 p-3 text-sm text-red-200">{estado.error}</p>}
 
       <button
         type="submit"

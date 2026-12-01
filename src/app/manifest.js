@@ -6,8 +6,8 @@ export default function manifest() {
       "Tienda en línea de hardware y asistente inteligente de compatibilidad para armar PCs.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#047857",
+    background_color: "#09090b",
+    theme_color: "#09090b",
     orientation: "portrait-primary",
     icons: [
       {

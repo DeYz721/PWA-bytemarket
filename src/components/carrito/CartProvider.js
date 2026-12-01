@@ -89,6 +89,31 @@ export function CartProvider({ children }) {
     return nuevo.id;
   }, []);
 
+  // Si un cambio no se pudo guardar en la cuenta: el detalle técnico va a la consola y el
+  // cliente ve un mensaje claro. Si la sesión ya no existe (se cerró o caducó), el carrito
+  // pasa a modo visitante y conserva en este navegador lo que se ve en pantalla.
+  const avisarFalloGuardado = useCallback(async (errorTecnico) => {
+    console.error("No se pudo guardar el carrito en la cuenta:", errorTecnico);
+    const { data: { session } } = await supabaseRef.current.auth.getSession();
+    const usuarioActual = session?.user?.id ?? null;
+
+    if (!usuarioActual) {
+      usuarioRef.current = null;
+      carritoRef.current = null;
+      guardarAlmacenamiento(itemsRef.current);
+      setSinSesion(true);
+      setError("Tu sesión ya no está activa, así que el carrito se guardó solo en este navegador. Inicia sesión para guardarlo en tu cuenta.");
+    } else if (usuarioActual !== usuarioRef.current) {
+      // Entró otra cuenta: se vuelve a cargar su carrito
+      setCargando(true);
+      setVersionSesion((version) => version + 1);
+    } else {
+      setError(navigator.onLine
+        ? "No se pudo guardar el cambio en tu cuenta. Inténtalo de nuevo en unos momentos."
+        : "Sin conexión: el cambio se ve aquí, pero no se guardó en tu cuenta. Vuelve a intentarlo cuando tengas internet.");
+    }
+  }, []);
+
   useEffect(() => {
     let cancelado = false;
 
@@ -189,10 +214,11 @@ export function CartProvider({ children }) {
           actualizarItems([]);
         }
       } catch (errorCarga) {
+        console.error("No se pudo cargar el carrito:", errorCarga);
         if (!cancelado) {
           setError(navigator.onLine
-            ? `No se pudo sincronizar el carrito: ${errorCarga.message}`
-            : "Sin conexión: tu carrito se guarda en este navegador y se sincronizará cuando vuelvas a tener internet.");
+            ? "No se pudo cargar tu carrito guardado. Revisa tu conexión y recarga la página."
+            : "Sin conexión: se muestra el carrito guardado en este navegador.");
         }
       } finally {
         if (!cancelado) setCargando(false);
@@ -255,11 +281,11 @@ export function CartProvider({ children }) {
           .upsert({ id_carrito: carritoId, id_producto: producto.id, cantidad }, { onConflict: "id_carrito,id_producto" });
         if (errorGuardar) throw errorGuardar;
       } catch (errorGuardar) {
-        setError(`El producto sigue visible en el carrito de esta sesión, pero no se guardó en Supabase: ${errorGuardar.message}`);
+        await avisarFalloGuardado(errorGuardar);
       }
     }
     return true;
-  }, [actualizarItems, obtenerCarritoId]);
+  }, [actualizarItems, obtenerCarritoId, avisarFalloGuardado]);
 
   const quitar = useCallback(async (productoId) => {
     const siguientes = itemsRef.current.filter((item) => item.producto.id !== productoId);
@@ -271,9 +297,9 @@ export function CartProvider({ children }) {
         .delete()
         .eq("id_carrito", carritoRef.current)
         .eq("id_producto", productoId);
-      if (errorEliminar) setError(`No se pudo eliminar el producto en Supabase: ${errorEliminar.message}`);
+      if (errorEliminar) await avisarFalloGuardado(errorEliminar);
     }
-  }, [actualizarItems]);
+  }, [actualizarItems, avisarFalloGuardado]);
 
   const cambiarCantidad = useCallback(async (productoId, cantidadSolicitada) => {
     const item = itemsRef.current.find((actual) => actual.producto.id === productoId);
@@ -293,10 +319,10 @@ export function CartProvider({ children }) {
           .eq("id_producto", productoId);
         if (errorActualizar) throw errorActualizar;
       } catch (errorActualizar) {
-        setError(`No se pudo actualizar Supabase: ${errorActualizar.message}`);
+        await avisarFalloGuardado(errorActualizar);
       }
     }
-  }, [actualizarItems, obtenerCarritoId, quitar]);
+  }, [actualizarItems, obtenerCarritoId, quitar, avisarFalloGuardado]);
 
   const cantidadTotal = items.reduce((suma, item) => suma + item.cantidad, 0);
   const subtotal = items.reduce((suma, item) => suma + item.producto.precio * item.cantidad, 0);

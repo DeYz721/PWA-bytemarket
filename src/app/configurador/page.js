@@ -68,7 +68,7 @@ async function Componentes() {
   if (error) {
     return (
       <div className="rounded-xl border border-red-900 bg-red-950/50 p-6 text-red-200">
-        No se pudieron cargar los componentes de Supabase. Intenta recargar la página.
+        No se pudieron cargar los componentes. Revisa tu conexión y recarga la página.
       </div>
     );
   }

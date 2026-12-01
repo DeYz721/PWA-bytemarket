@@ -59,6 +59,11 @@ export default function RootLayout({ children }) {
             {/* Navegación de escritorio */}
             <ul className="hidden md:flex items-center gap-6 text-sm font-medium">
               <li>
+                <Link href="/" className="text-white/90 hover:text-marca-400 transition-colors">
+                  Inicio
+                </Link>
+              </li>
+              <li>
                 <Link href="/catalogo" className="text-white/90 hover:text-marca-400 transition-colors">
                   Catálogo
                 </Link>
@@ -94,6 +99,7 @@ export default function RootLayout({ children }) {
 
           {/* Menú móvil */}
           <div className="flex md:hidden justify-around border-t border-white/10 py-3 text-xs font-medium">
+            <Link href="/" className="text-white/90 hover:text-marca-400">Inicio</Link>
             <Link href="/catalogo" className="text-white/90 hover:text-marca-400">Catálogo</Link>
             <Link href="/configurador" className="text-white/90 hover:text-marca-400">Configurador</Link>
             <Link href="/ofertas" className="text-white/90 hover:text-marca-400">Ofertas</Link>

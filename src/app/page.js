@@ -135,14 +135,14 @@ async function Categorias() {
     .order("nombre");
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+    <div className="flex flex-wrap justify-center gap-4">
       {(categorias ?? []).map((cat) => {
         const Icono = iconoCategoria(cat.identificador_url);
         return (
           <Link
             key={cat.identificador_url}
             href={`/catalogo?cat=${cat.identificador_url}`}
-            className="group rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center transition hover:-translate-y-1 hover:border-marca-500 hover:shadow-lg"
+            className="group w-[calc(50%-0.5rem)] rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center transition hover:-translate-y-1 hover:border-marca-500 sm:w-40 lg:w-[calc((100%-7rem)/8)] lg:px-3"
           >
             <Icono
               size={32}

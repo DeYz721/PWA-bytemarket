@@ -4,6 +4,18 @@ import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
 import { ImagenProducto } from "@/components/ImagenProducto";
 import { IconoCategoria } from "@/lib/iconosCategoria";
+import { Paginacion } from "@/components/Paginacion";
+
+const POR_PAGINA = 8;
+
+// Dirección del catálogo conservando la categoría elegida
+function urlCatalogo({ cat, pagina }) {
+  const params = new URLSearchParams();
+  if (cat) params.set("cat", cat);
+  if (pagina > 1) params.set("pagina", String(pagina));
+  const consulta = params.toString();
+  return consulta ? `/catalogo?${consulta}` : "/catalogo";
+}
 
 export default function CatalogoPage({ searchParams }) {
   return (
@@ -21,7 +33,9 @@ export default function CatalogoPage({ searchParams }) {
 
 // Lee categorías y productos desde Supabase
 async function ListaProductos({ searchParams }) {
-  const { cat } = await searchParams;
+  const { cat, pagina: paginaTexto } = await searchParams;
+  const pagina = Math.max(1, Number.parseInt(paginaTexto, 10) || 1);
+  const desde = (pagina - 1) * POR_PAGINA;
   const supabase = await createClient();
 
   const { data: categorias } = await supabase
@@ -32,15 +46,21 @@ async function ListaProductos({ searchParams }) {
 
   let consulta = supabase
     .from("productos")
-    .select("id, nombre, precio, precio_anterior, existencias, emoji, url_imagen, categorias!inner(nombre, identificador_url)")
+    .select("id, nombre, precio, precio_anterior, existencias, emoji, url_imagen, categorias!inner(nombre, identificador_url)", { count: "exact" })
     .eq("activo", true)
-    .order("nombre");
+    .order("nombre")
+    .range(desde, desde + POR_PAGINA - 1);
 
   if (cat) {
     consulta = consulta.eq("categorias.identificador_url", cat);
   }
 
-  const { data: productos, error } = await consulta;
+  const { data: productos, count, error: errorConsulta } = await consulta;
+  // Supabase responde PGRST103 cuando se pide una página más allá del final
+  const fueraDeRango = errorConsulta?.code === "PGRST103";
+  const error = fueraDeRango ? null : errorConsulta;
+  const total = count ?? 0;
+  const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
 
   return (
     <>
@@ -63,7 +83,13 @@ async function ListaProductos({ searchParams }) {
         </p>
       )}
 
-      {!error && productos.length === 0 && (
+      {fueraDeRango && (
+        <p className="text-center py-16 text-zinc-500">
+          Esta página no existe. <Link href={urlCatalogo({ cat })} className="text-marca-400 hover:underline">Ir a la primera página</Link>
+        </p>
+      )}
+
+      {!error && !fueraDeRango && productos.length === 0 && (
         <p className="text-center py-16 text-zinc-500">No hay productos en esta categoría.</p>
       )}
 
@@ -92,6 +118,17 @@ async function ListaProductos({ searchParams }) {
           </Link>
         ))}
       </div>
+
+      {total > 0 && (
+        <Paginacion
+          className="mt-8"
+          pagina={pagina}
+          totalPaginas={totalPaginas}
+          total={total}
+          porPagina={POR_PAGINA}
+          crearUrl={(n) => urlCatalogo({ cat, pagina: n })}
+        />
+      )}
     </>
   );
 }

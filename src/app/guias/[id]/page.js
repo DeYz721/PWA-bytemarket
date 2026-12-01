@@ -46,7 +46,7 @@ async function Guia({ params }) {
         <h1 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">{guia.titulo}</h1>
         <p className="mt-2 text-lg text-zinc-400">{guia.descripcion}</p>
         <div className="mt-4 flex items-center gap-3 text-sm">
-          <span className="rounded-full bg-marca-100 px-2.5 py-0.5 font-semibold text-marca-400">{guia.nivel}</span>
+          <span className="rounded-full bg-marca-950 px-2.5 py-0.5 font-semibold text-marca-300 ring-1 ring-marca-800">{guia.nivel}</span>
           {guia.contenido && (
             <span className="inline-flex items-center gap-1 text-zinc-400">
               <Clock size={15} /> {minutosLectura(guia.contenido)} min de lectura

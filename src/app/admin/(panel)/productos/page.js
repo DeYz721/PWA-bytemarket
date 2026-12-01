@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { formatoPrecio } from "@/lib/formato";
 import { BotonBorrar } from "@/components/admin/BotonBorrar";
+import { Paginacion } from "@/components/Paginacion";
 import { borrarProducto } from "../acciones";
 
 // El panel depende de la sesión del administrador: puede esperar al servidor al navegar
@@ -122,7 +123,13 @@ export default async function ProductosAdminPage({ searchParams }) {
       </div>
 
       {total > 0 && (
-        <Paginacion pagina={paginaPedida} totalPaginas={totalPaginas} total={total} cat={filtro} />
+        <Paginacion
+          pagina={paginaPedida}
+          totalPaginas={totalPaginas}
+          total={total}
+          porPagina={POR_PAGINA}
+          crearUrl={(n) => urlLista({ cat: filtro, pagina: n })}
+        />
       )}
     </div>
   );
@@ -141,45 +148,5 @@ function PestanaCategoria({ href, activa, nombre, cantidad }) {
     >
       {nombre} <span className={activa ? "text-marca-100" : "text-foreground/50"}>({cantidad})</span>
     </Link>
-  );
-}
-
-function Paginacion({ pagina, totalPaginas, total, cat }) {
-  const primero = Math.min((pagina - 1) * POR_PAGINA + 1, total);
-  const ultimo = Math.min(pagina * POR_PAGINA, total);
-  const base = "flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium";
-  const normal = `${base} border-foreground/25 text-foreground/80 hover:border-marca-500 hover:text-marca-500`;
-  const deshabilitado = `${base} cursor-not-allowed border-foreground/10 text-foreground/30`;
-
-  return (
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-      <p className="text-sm text-foreground/60">
-        Mostrando {primero}–{ultimo} de {total} productos
-      </p>
-      {totalPaginas > 1 && (
-        <nav aria-label="Páginas" className="flex flex-wrap items-center gap-2">
-          {pagina > 1 ? (
-            <Link href={urlLista({ cat, pagina: pagina - 1 })} className={normal}>Anterior</Link>
-          ) : (
-            <span className={deshabilitado}>Anterior</span>
-          )}
-          {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((n) => (
-            <Link
-              key={n}
-              href={urlLista({ cat, pagina: n })}
-              aria-current={n === pagina ? "page" : undefined}
-              className={n === pagina ? `${base} border-marca-700 bg-marca-700 text-white` : normal}
-            >
-              {n}
-            </Link>
-          ))}
-          {pagina < totalPaginas ? (
-            <Link href={urlLista({ cat, pagina: pagina + 1 })} className={normal}>Siguiente</Link>
-          ) : (
-            <span className={deshabilitado}>Siguiente</span>
-          )}
-        </nav>
-      )}
-    </div>
   );
 }

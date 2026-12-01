@@ -24,7 +24,7 @@ export function FormularioLogin() {
           type="email"
           required
           autoComplete="email"
-          className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 font-normal text-white focus:border-marca-500 focus:outline-none"
+          className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950/70 px-3 py-2 font-normal text-white focus:border-marca-500 focus:outline-none"
         />
       </label>
       <label className="block text-sm font-medium">
@@ -34,7 +34,7 @@ export function FormularioLogin() {
           type="password"
           required
           autoComplete="current-password"
-          className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 font-normal text-white focus:border-marca-500 focus:outline-none"
+          className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950/70 px-3 py-2 font-normal text-white focus:border-marca-500 focus:outline-none"
         />
       </label>
 

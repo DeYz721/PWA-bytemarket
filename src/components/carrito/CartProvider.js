@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
+import { avisarUsuarioActual } from "@/components/service-worker/RegistrarServiceWorker";
 
 const STORAGE_KEY = "bytemarket-carrito";
 const CartContext = createContext(null);
@@ -43,6 +44,14 @@ function guardarAlmacenamiento(items) {
   }
 }
 
+// Lee la ruta actual en un componente aparte, dentro de <Suspense>: con Cache Components,
+// usePathname() fuera de Suspense bloquea el prerenderizado de todas las páginas
+function VigilarRuta({ alCambiar }) {
+  const ruta = usePathname();
+  useEffect(() => { alCambiar(ruta); }, [ruta, alCambiar]);
+  return null;
+}
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -55,7 +64,7 @@ export function CartProvider({ children }) {
   const supabaseRef = useRef(null);
   // Sube cada vez que cambia el usuario (inicio o cierre de sesión) para volver a cargar el carrito
   const [versionSesion, setVersionSesion] = useState(0);
-  const ruta = usePathname();
+  const [ruta, setRuta] = useState(null);
 
   const actualizarItems = useCallback((siguientes) => {
     itemsRef.current = siguientes;
@@ -133,6 +142,7 @@ export function CartProvider({ children }) {
         // Supabase responde "Auth session missing" cuando nadie ha iniciado sesión: es un visitante, no un fallo
         if (errorSesion && !isAuthSessionMissingError(errorSesion)) throw errorSesion;
         if (!cancelado) setSinSesion(!user);
+        if (!cancelado) avisarUsuarioActual(user?.id ?? null);
 
         if (user) {
           usuarioRef.current = user.id;
@@ -339,7 +349,14 @@ export function CartProvider({ children }) {
     limpiarError: () => setError(""),
   }), [items, cargando, error, sinSesion, cantidadTotal, subtotal, agregar, cambiarCantidad, quitar]);
 
-  return <CartContext.Provider value={valor}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={valor}>
+      <Suspense fallback={null}>
+        <VigilarRuta alCambiar={setRuta} />
+      </Suspense>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {

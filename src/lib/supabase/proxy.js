@@ -24,10 +24,11 @@ export async function updateSession(request) {
 
   const { data } = await supabase.auth.getClaims();
 
-  // El panel de administración exige sesión: sin ella, se manda al login.
+  // El panel de administración y el perfil exigen sesión: sin ella, se manda al login.
   // (Que la cuenta sea de administrador se revisa dentro del panel.)
   const { pathname } = request.nextUrl;
-  if (!data?.claims && pathname.startsWith('/admin')) {
+  const privada = pathname.startsWith('/admin') || pathname === '/perfil' || pathname.startsWith('/perfil/');
+  if (!data?.claims && privada) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
     url.search = '';

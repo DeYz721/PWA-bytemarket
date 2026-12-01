@@ -6,7 +6,7 @@
 // (HTTPS o localhost); ver src/components/service-worker/RegistrarServiceWorker.js.
 // Al cambiar este archivo, sube VERSION para que se borren las cachés anteriores.
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE_PAGINAS = `bm-paginas-${VERSION}`;
 const CACHE_ESTATICOS = `bm-estaticos-${VERSION}`;
 const CACHE_IMAGENES = `bm-imagenes-${VERSION}`;
@@ -19,12 +19,35 @@ const PAGINAS_CON_PRODUCTOS = ["/", "/catalogo"];
 const MAX_PRODUCTOS = 12;
 // Ancho máximo de las fotos que se guardan al instalar (las demás se guardan al verlas)
 const ANCHO_IMAGEN = 1200;
+// Límite de entradas por caché, para que no crezca sin fin (las páginas principales no se borran)
+const MAX_PAGINAS_GUARDADAS = 60;
+const MAX_IMAGENES_GUARDADAS = 150;
 
 // Rutas personales o privadas: nunca se guardan
 const SIN_CACHE = /^\/(admin|login|registro|perfil|api)(\/|$)/;
 
 const esHtml = (respuesta) =>
   respuesta.ok && (respuesta.headers.get("content-type") || "").includes("text/html");
+
+// Guardar en caché nunca debe romper la respuesta: si falla (por ejemplo, almacenamiento lleno),
+// solo se avisa en la consola y la página se sigue mostrando desde la red
+async function guardar(nombreCache, clave, respuesta, maximo) {
+  try {
+    const cache = await caches.open(nombreCache);
+    await cache.put(clave, respuesta);
+    if (maximo) await recortar(cache, maximo);
+  } catch (error) {
+    console.warn("[service worker] No se pudo guardar en caché:", error);
+  }
+}
+
+// Borra las entradas más antiguas cuando se pasa del máximo
+async function recortar(cache, maximo) {
+  const claves = await cache.keys();
+  const borrables = claves.filter((clave) => !PAGINAS.includes(new URL(clave.url).pathname + new URL(clave.url).search));
+  const sobran = claves.length - maximo;
+  for (const clave of borrables.slice(0, Math.max(0, sobran))) await cache.delete(clave);
+}
 
 // ---------- instalación: guarda las páginas principales y lo que necesitan ----------
 
@@ -38,6 +61,7 @@ async function precargar() {
   const estaticos = new Set();
   const imagenes = [];
   const productos = new Set();
+  const guardadas = new Set();
 
   async function guardarPagina(ruta) {
     try {
@@ -45,6 +69,7 @@ async function precargar() {
       if (!esHtml(respuesta)) return;
       const html = await respuesta.clone().text();
       await cache.put(ruta, respuesta);
+      guardadas.add(ruta);
 
       // Archivos de Next (JS, CSS, fuentes) que la página necesita para funcionar
       for (const archivo of html.match(/\/_next\/static\/[^"'\s\\()<>]+/g) ?? []) estaticos.add(archivo);
@@ -64,6 +89,7 @@ async function precargar() {
     guardarVarios(CACHE_ESTATICOS, [...estaticos]),
     guardarVarios(CACHE_IMAGENES, elegirImagenes(imagenes)),
   ]);
+  return guardadas;
 }
 
 async function guardarVarios(nombreCache, rutas) {
@@ -109,6 +135,27 @@ self.addEventListener("activate", (evento) => {
   );
 });
 
+// ---------- cambio de usuario ----------
+// Las páginas llevan el menú del usuario (su nombre) dentro del HTML. Cuando la tienda avisa que
+// cambió el usuario (inicio o cierre de sesión), se vuelven a descargar con la sesión actual y se
+// borran las demás páginas guardadas, para que sin conexión no se vea la cuenta anterior.
+self.addEventListener("message", (evento) => {
+  if (evento.data?.tipo !== "usuario-cambio") return;
+  evento.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_PAGINAS);
+      const anteriores = await cache.keys();
+      const guardadas = await precargar();
+      // Sin red no se pudo actualizar nada: se conserva lo que había
+      if (!guardadas.has("/offline")) return;
+      for (const clave of anteriores) {
+        const url = new URL(clave.url);
+        if (!guardadas.has(url.pathname + url.search)) await cache.delete(clave);
+      }
+    })(),
+  );
+});
+
 // ---------- peticiones ----------
 
 self.addEventListener("fetch", (evento) => {
@@ -124,70 +171,86 @@ self.addEventListener("fetch", (evento) => {
   if (request.headers.get("RSC") || url.searchParams.has("_rsc")) return;
 
   if (url.pathname.startsWith("/_next/static/")) {
-    evento.respondWith(primeroCache(request, CACHE_ESTATICOS));
+    evento.respondWith(primeroCache(evento, CACHE_ESTATICOS));
   } else if (url.pathname === "/_next/image") {
-    evento.respondWith(imagen(request));
+    evento.respondWith(imagen(evento));
   } else if (request.mode === "navigate") {
-    evento.respondWith(pagina(request));
+    evento.respondWith(pagina(evento));
   } else {
-    evento.respondWith(primeroRed(request, CACHE_ESTATICOS));
+    evento.respondWith(primeroRed(evento, CACHE_ESTATICOS));
   }
 });
 
 // Páginas: primero la red (para ver precios y existencias al día); sin red, la copia guardada
-async function pagina(request) {
-  const cache = await caches.open(CACHE_PAGINAS);
+async function pagina(evento) {
+  const { request } = evento;
+  let respuesta = null;
   try {
-    const respuesta = await fetch(request);
-    if (esHtml(respuesta)) await cache.put(request.url, respuesta.clone());
-    return respuesta;
+    respuesta = await fetch(request);
   } catch {
-    const url = new URL(request.url);
-    const guardada =
-      (await cache.match(request.url, { ignoreVary: true })) ||
-      // /catalogo?cat=gpu sin guardar: se muestra /catalogo (las fichas de producto no, cada una es distinta)
-      (url.pathname !== "/producto" && (await cache.match(url.pathname, { ignoreVary: true }))) ||
-      (await cache.match("/offline", { ignoreVary: true }));
-    return guardada || Response.error();
+    // sin red
   }
+  if (respuesta) {
+    if (esHtml(respuesta)) evento.waitUntil(guardar(CACHE_PAGINAS, request.url, respuesta.clone(), MAX_PAGINAS_GUARDADAS));
+    return respuesta;
+  }
+
+  // Sin red: la copia guardada
+  const cache = await caches.open(CACHE_PAGINAS);
+  const url = new URL(request.url);
+  const guardada =
+    (await cache.match(request.url, { ignoreVary: true })) ||
+    // /catalogo?cat=gpu sin guardar: se muestra /catalogo (las fichas de producto no, cada una es distinta)
+    (url.pathname !== "/producto" && (await cache.match(url.pathname, { ignoreVary: true }))) ||
+    (await cache.match("/offline", { ignoreVary: true }));
+  return guardada || Response.error();
 }
 
 // Archivos con nombre único por versión (JS, CSS, fuentes): nunca cambian
-async function primeroCache(request, nombreCache) {
-  const cache = await caches.open(nombreCache);
-  const guardada = await cache.match(request);
+async function primeroCache(evento, nombreCache) {
+  const { request } = evento;
+  const guardada = await caches.match(request, { cacheName: nombreCache });
   if (guardada) return guardada;
   const respuesta = await fetch(request);
-  if (respuesta.ok) await cache.put(request, respuesta.clone());
+  if (respuesta.status === 200) evento.waitUntil(guardar(nombreCache, request, respuesta.clone()));
   return respuesta;
 }
 
 // Fotos optimizadas: si falta el ancho pedido, sirve cualquier otro ancho guardado de la misma foto
-async function imagen(request) {
+async function imagen(evento) {
+  const { request } = evento;
   const cache = await caches.open(CACHE_IMAGENES);
   const guardada = await cache.match(request);
   if (guardada) return guardada;
+  let respuesta = null;
   try {
-    const respuesta = await fetch(request);
-    if (respuesta.ok) await cache.put(request, respuesta.clone());
-    return respuesta;
+    respuesta = await fetch(request);
   } catch {
-    const foto = new URL(request.url).searchParams.get("url");
-    for (const clave of await cache.keys()) {
-      if (new URL(clave.url).searchParams.get("url") === foto) return cache.match(clave);
-    }
-    return Response.error();
+    // sin red: se busca otro ancho de la misma foto
   }
+  if (respuesta) {
+    if (respuesta.status === 200) evento.waitUntil(guardar(CACHE_IMAGENES, request, respuesta.clone(), MAX_IMAGENES_GUARDADAS));
+    return respuesta;
+  }
+
+  // Sin red: cualquier otro ancho guardado de la misma foto
+  const foto = new URL(request.url).searchParams.get("url");
+  for (const clave of await cache.keys()) {
+    if (new URL(clave.url).searchParams.get("url") === foto) return cache.match(clave);
+  }
+  return Response.error();
 }
 
 // Lo demás (manifest, íconos, imágenes de public/): red primero, copia guardada sin red
-async function primeroRed(request, nombreCache) {
-  const cache = await caches.open(nombreCache);
+async function primeroRed(evento, nombreCache) {
+  const { request } = evento;
+  let respuesta = null;
   try {
-    const respuesta = await fetch(request);
-    if (respuesta.ok) await cache.put(request, respuesta.clone());
-    return respuesta;
+    respuesta = await fetch(request);
   } catch {
-    return (await cache.match(request)) || Response.error();
+    return (await caches.match(request, { cacheName: nombreCache })) || Response.error();
   }
+  // 206 (archivo en partes) no se puede guardar en la caché: solo se guardan respuestas 200
+  if (respuesta.status === 200) evento.waitUntil(guardar(nombreCache, request, respuesta.clone()));
+  return respuesta;
 }

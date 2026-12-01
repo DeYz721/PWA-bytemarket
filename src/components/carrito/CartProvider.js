@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
@@ -52,6 +53,9 @@ export function CartProvider({ children }) {
   const usuarioRef = useRef(null);
   const carritoRef = useRef(null);
   const supabaseRef = useRef(null);
+  // Sube cada vez que cambia el usuario (inicio o cierre de sesión) para volver a cargar el carrito
+  const [versionSesion, setVersionSesion] = useState(0);
+  const ruta = usePathname();
 
   const actualizarItems = useCallback((siguientes) => {
     itemsRef.current = siguientes;
@@ -91,6 +95,9 @@ export function CartProvider({ children }) {
     async function cargarCarrito() {
       const supabase = createClient();
       supabaseRef.current = supabase;
+      // Se vuelve a averiguar quién es el usuario en cada carga
+      usuarioRef.current = null;
+      carritoRef.current = null;
       const carritoLocal = leerAlmacenamiento()
         .filter((entrada) => entrada?.producto?.id && Number(entrada.cantidad) > 0)
         .map((entrada) => ({ producto: normalizarProducto(entrada.producto), cantidad: Number(entrada.cantidad) }));
@@ -177,6 +184,9 @@ export function CartProvider({ children }) {
             .filter((item) => item.producto)
             .map((item) => ({ ...item, cantidad: Math.min(item.cantidad, item.producto.existencias) }));
           if (!cancelado) actualizarItems(actuales);
+        } else if (!cancelado) {
+          // Visitante sin productos guardados (por ejemplo, justo después de cerrar sesión)
+          actualizarItems([]);
         }
       } catch (errorCarga) {
         if (!cancelado) {
@@ -191,7 +201,33 @@ export function CartProvider({ children }) {
 
     cargarCarrito();
     return () => { cancelado = true; };
-  }, [actualizarItems, obtenerCarritoId]);
+  }, [actualizarItems, obtenerCarritoId, versionSesion]);
+
+  // Iniciar o cerrar sesión no recarga la página: al cambiar de ruta, o cuando Supabase avisa
+  // de un cambio de sesión, se compara el usuario actual con el del carrito y, si cambió, se recarga
+  useEffect(() => {
+    if (cargando || !supabaseRef.current) return;
+    const supabase = supabaseRef.current;
+    let activo = true;
+
+    async function revisarSesion() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (activo && (session?.user?.id ?? null) !== usuarioRef.current) {
+        setError("");
+        setCargando(true);
+        setVersionSesion((version) => version + 1);
+      }
+    }
+
+    revisarSesion();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((evento) => {
+      if (evento === "SIGNED_IN" || evento === "SIGNED_OUT") revisarSesion();
+    });
+    return () => {
+      activo = false;
+      subscription.unsubscribe();
+    };
+  }, [ruta, cargando]);
 
   const agregar = useCallback(async (productoEntrada) => {
     const producto = normalizarProducto(productoEntrada);

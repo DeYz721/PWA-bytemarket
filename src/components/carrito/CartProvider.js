@@ -179,7 +179,11 @@ export function CartProvider({ children }) {
           if (!cancelado) actualizarItems(actuales);
         }
       } catch (errorCarga) {
-        if (!cancelado) setError(`No se pudo sincronizar el carrito: ${errorCarga.message}`);
+        if (!cancelado) {
+          setError(navigator.onLine
+            ? `No se pudo sincronizar el carrito: ${errorCarga.message}`
+            : "Sin conexión: tu carrito se guarda en este navegador y se sincronizará cuando vuelvas a tener internet.");
+        }
       } finally {
         if (!cancelado) setCargando(false);
       }

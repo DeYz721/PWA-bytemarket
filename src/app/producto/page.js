@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, SearchX } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
+import { FondoBanner } from "@/components/FondoBanner";
 import { ImagenProducto } from "@/components/ImagenProducto";
 import { IconoCategoria } from "@/lib/iconosCategoria";
 import { AddToCartButton } from "@/components/carrito/AddToCartButton";
@@ -38,10 +39,10 @@ async function DetalleProducto({ searchParams }) {
   return (
     <>
       <section
-        className="relative bg-cover bg-center px-6 py-12 sm:py-16"
-        style={{ backgroundImage: "url('/banner_pag1.jpg')" }}
+        className="relative isolate overflow-hidden px-6 py-12 sm:py-16"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/90 via-marca-900/75 to-marca-950/50" />
+        <FondoBanner />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <nav className="mb-6 text-sm text-marca-100/80">
             <Link href="/" className="hover:text-white">Inicio</Link>

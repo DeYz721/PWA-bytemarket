@@ -2,16 +2,17 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Cpu, ArrowRight, Wrench } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { FondoBanner } from "@/components/FondoBanner";
 import { ConfiguradorInteractivo } from "@/components/ConfiguradorInteractivo";
 
 export default function ConfiguradorPage() {
   return (
     <div className="bg-black text-white">
       <section
-        className="relative bg-cover bg-center px-6 py-16 text-center sm:py-20"
-        style={{ backgroundImage: "url('/banner_pag1.jpg')" }}
+        className="relative isolate overflow-hidden px-6 py-16 text-center sm:py-20"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/90 via-marca-900/75 to-marca-950/50" />
+        <FondoBanner />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30" />
         <div className="relative z-10 mx-auto max-w-4xl">
           <p className="text-sm font-medium tracking-widest text-marca-300">CONFIGURADOR BYTEMARKET</p>
           <h1 className="mx-auto mt-4 text-4xl font-bold sm:text-5xl">Construye la PC que siempre imaginaste</h1>

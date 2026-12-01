@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
         <CartProvider>
 
         {/* Navbar */}
-        <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 text-zinc-100 backdrop-blur">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/45 text-white backdrop-blur-xl backdrop-saturate-150">
           <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
 
             {/* Logo y nombre */}
@@ -59,22 +59,22 @@ export default function RootLayout({ children }) {
             {/* Navegación de escritorio */}
             <ul className="hidden md:flex items-center gap-6 text-sm font-medium">
               <li>
-                <Link href="/catalogo" className="text-zinc-300 hover:text-marca-400 transition-colors">
+                <Link href="/catalogo" className="text-white/90 hover:text-marca-400 transition-colors">
                   Catálogo
                 </Link>
               </li>
               <li>
-                <Link href="/configurador" className="text-zinc-300 hover:text-marca-400 transition-colors">
+                <Link href="/configurador" className="text-white/90 hover:text-marca-400 transition-colors">
                   Configurador
                 </Link>
               </li>
               <li>
-                <Link href="/ofertas" className="text-zinc-300 hover:text-marca-400 transition-colors">
+                <Link href="/ofertas" className="text-white/90 hover:text-marca-400 transition-colors">
                   Ofertas
                 </Link>
               </li>
               <li>
-                <Link href="/guias" className="text-zinc-300 hover:text-marca-400 transition-colors">
+                <Link href="/guias" className="text-white/90 hover:text-marca-400 transition-colors">
                   Guías
                 </Link>
               </li>
@@ -93,11 +93,11 @@ export default function RootLayout({ children }) {
           </nav>
 
           {/* Menú móvil */}
-          <div className="flex md:hidden justify-around border-t border-zinc-800 py-3 text-xs font-medium">
-            <Link href="/catalogo" className="text-zinc-300 hover:text-marca-400">Catálogo</Link>
-            <Link href="/configurador" className="text-zinc-300 hover:text-marca-400">Configurador</Link>
-            <Link href="/ofertas" className="text-zinc-300 hover:text-marca-400">Ofertas</Link>
-            <Link href="/guias" className="text-zinc-300 hover:text-marca-400">Guías</Link>
+          <div className="flex md:hidden justify-around border-t border-white/10 py-3 text-xs font-medium">
+            <Link href="/catalogo" className="text-white/90 hover:text-marca-400">Catálogo</Link>
+            <Link href="/configurador" className="text-white/90 hover:text-marca-400">Configurador</Link>
+            <Link href="/ofertas" className="text-white/90 hover:text-marca-400">Ofertas</Link>
+            <Link href="/guias" className="text-white/90 hover:text-marca-400">Guías</Link>
           </div>
         </header>
 

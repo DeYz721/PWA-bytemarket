@@ -5,6 +5,7 @@ import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useCart } from "@/components/carrito/CartProvider";
 import { iconoCategoria } from "@/lib/iconosCategoria";
 import { formatoPrecio } from "@/lib/formato";
+import { FondoBanner } from "@/components/FondoBanner";
 import { ImagenProducto } from "@/components/ImagenProducto";
 
 export default function CarritoPage() {
@@ -13,8 +14,9 @@ export default function CarritoPage() {
 
   return (
     <div className="min-h-[60vh] bg-black text-white">
-      <section className="relative bg-cover bg-center px-6 py-12 sm:py-16" style={{ backgroundImage: "url('/banner_pag1.jpg')" }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/90 via-marca-900/75 to-marca-950/50" />
+      <section className="relative isolate overflow-hidden px-6 py-12 sm:py-16">
+        <FondoBanner />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <p className="text-sm font-medium tracking-widest text-marca-200">BYTEMARKET</p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Carrito de compras</h1>

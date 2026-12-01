@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Cpu, ArrowRight, ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
+import { FondoBanner } from "@/components/FondoBanner";
 import { ImagenProducto } from "@/components/ImagenProducto";
 import { iconoCategoria } from "@/lib/iconosCategoria";
 
@@ -11,23 +12,25 @@ export default function HomePage() {
   return (
     <div className="bg-black text-white">
 
-      {/* bannerr */}
-      <section
-        className="relative bg-cover bg-center px-6 py-24 text-center"
-        style={{ backgroundImage: "url('/banner_pag1.jpg')" }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-marca-950/80 via-marca-900/50 to-marca-950/20" />
+      {/* Banner: la foto se extiende hacia arriba, por detrás del encabezado translúcido */}
+      <section className="relative isolate flex min-h-[78svh] items-center justify-center px-6 py-24 text-center">
+        <div className="absolute inset-x-0 -top-40 bottom-0 -z-10 overflow-hidden" aria-hidden="true">
+          <FondoBanner />
+          {/* Oscurece la foto sin teñirla: más fuerte detrás del texto y al final, para unirse con la sección siguiente */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.25)_65%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black" />
+        </div>
 
-        <div className="relative z-10">
+        <div className="relative z-10 [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]">
           <p className="text-sm font-medium tracking-widest text-marca-300">
             BIENVENIDO A BYTEMARKET
           </p>
 
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-bold sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
             Construye la PC que siempre imaginaste
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-gray-200">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-100">
             Encuentra componentes de calidad y arma tu equipo
             con ayuda de nuestro configurador inteligente.
           </p>
@@ -35,13 +38,13 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/catalogo"
-              className="rounded-lg bg-white px-6 py-3 font-semibold text-marca-900 hover:bg-gray-100">
+              className="rounded-lg bg-marca-700 px-6 py-3 font-semibold text-white [text-shadow:none] hover:bg-marca-600">
               Ver catálogo
             </Link>
 
             <Link
               href="/configurador"
-              className="rounded-lg border border-white px-6 py-3 font-semibold hover:bg-white/10">
+              className="rounded-lg border border-white/70 bg-white/10 px-6 py-3 font-semibold backdrop-blur-md hover:bg-white/20">
               Armar mi PC
             </Link>
           </div>

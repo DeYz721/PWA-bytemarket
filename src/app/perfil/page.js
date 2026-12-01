@@ -19,7 +19,6 @@ const ESTADOS = {
 };
 
 const fechaCorta = new Intl.DateTimeFormat("es-MX", { day: "2-digit", month: "2-digit", year: "numeric" });
-const mesYAnio = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" });
 
 export default function PerfilPage() {
   return (
@@ -39,7 +38,7 @@ async function ContenidoPerfil() {
   if (!user) redirect("/login");
 
   const [{ data: perfil }, { data: pedidos, error: errorPedidos }, { data: direcciones }] = await Promise.all([
-    supabase.from("perfiles").select("nombre_completo, creado_en").eq("id", user.id).maybeSingle(),
+    supabase.from("perfiles").select("nombre_completo").eq("id", user.id).maybeSingle(),
     supabase
       .from("pedidos")
       .select("id, numero_pedido, estado, total, realizado_en, articulos_pedido(nombre_producto, cantidad)")
@@ -52,9 +51,6 @@ async function ContenidoPerfil() {
   ]);
   if (errorPedidos) console.error("No se pudieron cargar los pedidos:", errorPedidos);
 
-  const alta = new Date(perfil?.creado_en ?? user.created_at);
-  const miembroDesde = mesYAnio.format(alta).replace(/^\p{L}/u, (letra) => letra.toUpperCase());
-
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
       {/* Tarjeta de perfil */}
@@ -63,9 +59,7 @@ async function ContenidoPerfil() {
           <UserRound size={38} strokeWidth={1.5} />
         </div>
         <EditarNombre nombre={perfil?.nombre_completo ?? ""}>
-          <p className="break-all text-sm text-zinc-400">{user.email}</p>
-          <p className="mt-1 text-xs text-zinc-500">Miembro desde {miembroDesde}</p>
-        </EditarNombre>
+          <p className="break-all text-sm text-zinc-400">{user.email}</p>        </EditarNombre>
 
         <div className="mt-6 space-y-2">
           <Direcciones direcciones={direcciones ?? []} />

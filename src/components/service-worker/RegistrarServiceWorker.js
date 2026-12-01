@@ -32,3 +32,20 @@ export function RegistrarServiceWorker() {
 
   return null;
 }
+
+const CLAVE_USUARIO = "bytemarket-usuario-sw";
+
+// Las páginas guardadas sin conexión llevan el menú del usuario (su nombre). Si el usuario
+// cambió desde la última vez (inició o cerró sesión), se pide al service worker que las vuelva
+// a descargar, para que sin internet no se vea la cuenta anterior.
+export function avisarUsuarioActual(idUsuario) {
+  if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+  const actual = idUsuario ?? "visitante";
+  if (localStorage.getItem(CLAVE_USUARIO) === actual) return;
+  navigator.serviceWorker.ready
+    .then((registro) => {
+      registro.active?.postMessage({ tipo: "usuario-cambio" });
+      localStorage.setItem(CLAVE_USUARIO, actual);
+    })
+    .catch(() => {});
+}

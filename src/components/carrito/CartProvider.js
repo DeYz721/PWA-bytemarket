@@ -4,6 +4,7 @@ import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, u
 import { usePathname } from "next/navigation";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
+import { avisarUsuarioActual } from "@/components/service-worker/RegistrarServiceWorker";
 
 const STORAGE_KEY = "bytemarket-carrito";
 const CartContext = createContext(null);
@@ -141,6 +142,7 @@ export function CartProvider({ children }) {
         // Supabase responde "Auth session missing" cuando nadie ha iniciado sesión: es un visitante, no un fallo
         if (errorSesion && !isAuthSessionMissingError(errorSesion)) throw errorSesion;
         if (!cancelado) setSinSesion(!user);
+        if (!cancelado) avisarUsuarioActual(user?.id ?? null);
 
         if (user) {
           usuarioRef.current = user.id;

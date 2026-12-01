@@ -1,6 +1,7 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Cpu, ArrowRight, ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
@@ -86,7 +87,16 @@ export default function HomePage() {
 
       {/* Configurador */}
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="rounded-2xl bg-gradient-to-r from-marca-900 to-marca-700 px-8 py-12 text-center">
+        <div className="relative isolate overflow-hidden rounded-2xl border border-white/10 px-8 py-16 text-center [text-shadow:0_2px_14px_rgba(0,0,0,0.6)] sm:py-20">
+          <Image
+            src="/banner_configurador.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 1232px, 100vw"
+            className="-z-10 object-cover"
+          />
+          {/* Oscurece el centro, donde va el texto, y deja ver la PC a los lados */}
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.45)_70%,rgba(0,0,0,0.3)_100%)]" />
           <Cpu
             size={36}
             strokeWidth={1.5}
@@ -97,14 +107,14 @@ export default function HomePage() {
             ¿No sabes qué componentes elegir?
           </h2>
 
-          <p className="mx-auto my-4 max-w-xl text-marca-100">
+          <p className="mx-auto my-4 max-w-xl text-zinc-100">
             Utiliza nuestro configurador para elegir las piezas
             y verificar su compatibilidad.
           </p>
 
           <Link
             href="/configurador"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-marca-900 hover:bg-gray-100"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-marca-900 [text-shadow:none] hover:bg-gray-100"
           >
             Ir al configurador <ArrowRight size={18} />
           </Link>

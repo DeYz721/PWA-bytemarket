@@ -30,7 +30,7 @@ export default async function PromocionesAdminPage({ searchParams }) {
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
       <div>
         <h1 className="mb-6 text-2xl font-bold">Promociones</h1>
-        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white text-gray-900">
           <table className="w-full min-w-[620px] text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase text-gray-500">
               <tr>
@@ -43,16 +43,16 @@ export default async function PromocionesAdminPage({ searchParams }) {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {(promociones ?? []).map((p) => (
-                <tr key={p.id} className={p.id === editar ? "bg-emerald-50" : "hover:bg-gray-50"}>
+                <tr key={p.id} className={p.id === editar ? "bg-marca-50" : "hover:bg-gray-50"}>
                   <td className="px-4 py-3 font-medium">
                     {p.productos?.nombre}
                     {!p.activo && <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">Inactiva</span>}
                   </td>
                   <td className="px-4 py-3 text-right text-gray-500">{p.productos && formatoPrecio.format(p.productos.precio)}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-emerald-700">{formatoPrecio.format(p.precio_oferta)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-marca-700">{formatoPrecio.format(p.precio_oferta)}</td>
                   <td className="px-4 py-3 text-gray-500">{fecha(p.inicio_en)} – {fecha(p.fin_en)}</td>
                   <td className="space-x-4 px-4 py-3 text-right">
-                    <Link href={`/admin/promociones?editar=${p.id}`} className="font-medium text-emerald-700 hover:underline">Editar</Link>
+                    <Link href={`/admin/promociones?editar=${p.id}`} className="font-medium text-marca-700 hover:underline">Editar</Link>
                     <BotonBorrar accion={borrarPromocion} id={p.id} nombre={`promoción de ${p.productos?.nombre}`} />
                   </td>
                 </tr>

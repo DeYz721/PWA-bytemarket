@@ -17,7 +17,7 @@ export function FormularioAdmin({ accion, id, cancelarHref, children }) {
   }
 
   return (
-    <form action={enviar} onSubmit={alEnviar} className="space-y-4 rounded-xl border border-gray-200 bg-white p-6">
+    <form action={enviar} onSubmit={alEnviar} className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 text-gray-900">
       {id && <input type="hidden" name="id" value={id} />}
       {children}
       <MensajeError estado={estado} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
 const STORAGE_KEY = "bytemarket-carrito";
@@ -45,6 +46,8 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  // true cuando no hay sesión: el carrito solo se guarda en este navegador
+  const [sinSesion, setSinSesion] = useState(false);
   const itemsRef = useRef([]);
   const usuarioRef = useRef(null);
   const carritoRef = useRef(null);
@@ -95,7 +98,9 @@ export function CartProvider({ children }) {
 
       try {
         const { data: { user }, error: errorSesion } = await supabase.auth.getUser();
-        if (errorSesion) throw errorSesion;
+        // Supabase responde "Auth session missing" cuando nadie ha iniciado sesión: es un visitante, no un fallo
+        if (errorSesion && !isAuthSessionMissingError(errorSesion)) throw errorSesion;
+        if (!cancelado) setSinSesion(!user);
 
         if (user) {
           usuarioRef.current = user.id;
@@ -259,13 +264,14 @@ export function CartProvider({ children }) {
     items,
     cargando,
     error,
+    sinSesion,
     cantidadTotal,
     subtotal,
     agregar,
     cambiarCantidad,
     quitar,
     limpiarError: () => setError(""),
-  }), [items, cargando, error, cantidadTotal, subtotal, agregar, cambiarCantidad, quitar]);
+  }), [items, cargando, error, sinSesion, cantidadTotal, subtotal, agregar, cambiarCantidad, quitar]);
 
   return <CartContext.Provider value={valor}>{children}</CartContext.Provider>;
 }

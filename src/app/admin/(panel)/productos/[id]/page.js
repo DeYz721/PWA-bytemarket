@@ -19,7 +19,7 @@ export default async function EditarProductoPage({ params }) {
   if (!producto) {
     return (
       <p>
-        Producto no encontrado. <Link href="/admin/productos" className="text-emerald-700 hover:underline">Volver</Link>
+        Producto no encontrado. <Link href="/admin/productos" className="text-marca-400 hover:underline">Volver</Link>
       </p>
     );
   }

@@ -26,7 +26,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#2ba25b81",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }) {
@@ -35,11 +35,11 @@ export default function RootLayout({ children }) {
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-gray-50 text-gray-900">
+      <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         <CartProvider>
 
         {/* Navbar */}
-        <header className="sticky top-0 z-50 bg-emerald-700 text-white shadow-md">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/45 text-white backdrop-blur-xl backdrop-saturate-150">
           <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
 
             {/* Logo y nombre */}
@@ -59,22 +59,27 @@ export default function RootLayout({ children }) {
             {/* Navegación de escritorio */}
             <ul className="hidden md:flex items-center gap-6 text-sm font-medium">
               <li>
-                <Link href="/catalogo" className="hover:text-emerald-200 transition-colors">
+                <Link href="/" className="text-white/90 hover:text-marca-400 transition-colors">
+                  Inicio
+                </Link>
+              </li>
+              <li>
+                <Link href="/catalogo" className="text-white/90 hover:text-marca-400 transition-colors">
                   Catálogo
                 </Link>
               </li>
               <li>
-                <Link href="/configurador" className="hover:text-emerald-200 transition-colors">
+                <Link href="/configurador" className="text-white/90 hover:text-marca-400 transition-colors">
                   Configurador
                 </Link>
               </li>
               <li>
-                <Link href="/ofertas" className="hover:text-emerald-200 transition-colors">
+                <Link href="/ofertas" className="text-white/90 hover:text-marca-400 transition-colors">
                   Ofertas
                 </Link>
               </li>
               <li>
-                <Link href="/guias" className="hover:text-emerald-200 transition-colors">
+                <Link href="/guias" className="text-white/90 hover:text-marca-400 transition-colors">
                   Guías
                 </Link>
               </li>
@@ -93,11 +98,12 @@ export default function RootLayout({ children }) {
           </nav>
 
           {/* Menú móvil */}
-          <div className="flex md:hidden justify-around border-t border-emerald-600 py-3 text-xs font-medium">
-            <Link href="/catalogo" className="hover:text-emerald-200">Catálogo</Link>
-            <Link href="/configurador" className="hover:text-emerald-200">Configurador</Link>
-            <Link href="/ofertas" className="hover:text-emerald-200">Ofertas</Link>
-            <Link href="/guias" className="hover:text-emerald-200">Guías</Link>
+          <div className="flex md:hidden justify-around border-t border-white/10 py-3 text-xs font-medium">
+            <Link href="/" className="text-white/90 hover:text-marca-400">Inicio</Link>
+            <Link href="/catalogo" className="text-white/90 hover:text-marca-400">Catálogo</Link>
+            <Link href="/configurador" className="text-white/90 hover:text-marca-400">Configurador</Link>
+            <Link href="/ofertas" className="text-white/90 hover:text-marca-400">Ofertas</Link>
+            <Link href="/guias" className="text-white/90 hover:text-marca-400">Guías</Link>
           </div>
         </header>
 
@@ -105,7 +111,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
 
         {/* Footer */}
-        <footer className="bg-gray-900 text-gray-400 text-sm">
+        <footer className="border-t border-zinc-800 bg-black text-zinc-400 text-sm">
           <div className="mx-auto max-w-7xl px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
 
             <div>

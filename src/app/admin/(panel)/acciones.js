@@ -43,7 +43,7 @@ export async function guardarProducto(estadoPrevio, fd) {
     precio: numeroOpcional(fd, "precio"),
     precio_anterior: numeroOpcional(fd, "precio_anterior"),
     existencias: numeroOpcional(fd, "existencias") ?? 0,
-    emoji: texto(fd, "emoji"),
+    ...(id ? {} : { emoji: "" }),
     url_imagen: textoOpcional(fd, "url_imagen"),
     especificaciones: leerEspecificaciones(texto(fd, "especificaciones")),
     destacado: casilla(fd, "destacado"),
@@ -83,7 +83,7 @@ export async function guardarCategoria(estadoPrevio, fd) {
   const categoria = {
     nombre,
     identificador_url: crearIdentificador(texto(fd, "identificador_url") || nombre),
-    icono: texto(fd, "icono"),
+    ...(id ? {} : { icono: "" }),
     activo: casilla(fd, "activo"),
   };
 
@@ -160,7 +160,7 @@ export async function guardarGuia(estadoPrevio, fd) {
     titulo: texto(fd, "titulo"),
     descripcion: texto(fd, "descripcion"),
     nivel: texto(fd, "nivel"),
-    emoji: texto(fd, "emoji"),
+    ...(id ? {} : { emoji: "" }),
     contenido: texto(fd, "contenido"),
     publicada: casilla(fd, "publicada"),
   };

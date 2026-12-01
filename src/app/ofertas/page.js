@@ -3,14 +3,15 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { formatoPrecio } from "@/lib/formato";
 import { ImagenProducto } from "@/components/ImagenProducto";
+import { IconoCategoria } from "@/lib/iconosCategoria";
 
 export default function OfertasPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
       {/* Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 text-white p-8 sm:p-12 text-center mb-10">
-        <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">🔥 Ofertas de la Semana</h1>
-        <p className="text-red-100 text-lg">Descuentos exclusivos en componentes seleccionados.</p>
+      <div className="rounded-2xl border border-zinc-800 bg-gradient-to-r from-marca-950 via-zinc-900 to-zinc-900 p-8 sm:p-12 text-center mb-10">
+        <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">Ofertas de la semana</h1>
+        <p className="text-zinc-300 text-lg">Descuentos exclusivos en componentes seleccionados.</p>
       </div>
 
       <Suspense fallback={<CargandoOfertas />}>
@@ -25,15 +26,15 @@ async function ListaOfertas() {
   const supabase = await createClient();
   const { data: ofertas, error } = await supabase
     .from("promociones")
-    .select("id, precio_oferta, productos(id, nombre, precio, precio_anterior, emoji, url_imagen)")
+    .select("id, precio_oferta, productos(id, nombre, precio, precio_anterior, emoji, url_imagen, categorias(identificador_url))")
     .eq("activo", true);
 
   if (error) {
-    return <p className="rounded-lg bg-red-50 text-red-700 p-4">No se pudieron cargar las ofertas.</p>;
+    return <p className="rounded-lg border border-red-900 bg-red-950/50 text-red-200 p-4">No se pudieron cargar las ofertas.</p>;
   }
 
   if (ofertas.length === 0) {
-    return <p className="text-center py-16 text-gray-400">Por ahora no hay ofertas activas.</p>;
+    return <p className="text-center py-16 text-zinc-500">Por ahora no hay ofertas activas.</p>;
   }
 
   return (
@@ -45,7 +46,7 @@ async function ListaOfertas() {
           <Link
             key={id}
             href={`/producto?id=${prod.id}`}
-            className="group relative rounded-xl border border-gray-200 bg-white p-5 hover:shadow-lg hover:border-emerald-400 transition-all"
+            className="group relative rounded-xl border border-zinc-800 bg-zinc-900 p-5 hover:border-marca-500 transition-colors"
           >
             {/* Badge descuento */}
             {descuento > 0 && (
@@ -54,14 +55,14 @@ async function ListaOfertas() {
               </span>
             )}
 
-            <div className="flex items-center justify-center h-28 bg-gray-50 rounded-lg text-5xl mb-4 group-hover:bg-emerald-50 transition-colors">
-              <ImagenProducto producto={prod} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw">{prod.emoji}</ImagenProducto>
+            <div className="flex items-center justify-center h-28 bg-zinc-800 rounded-lg mb-4 text-marca-400">
+              <ImagenProducto producto={prod} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"><IconoCategoria identificador={prod.categorias?.identificador_url} size={44} strokeWidth={1.3} /></ImagenProducto>
             </div>
-            <h3 className="font-semibold text-gray-900">{prod.nombre}</h3>
+            <h3 className="font-semibold text-white">{prod.nombre}</h3>
             <div className="flex items-center gap-2 mt-2">
-              <span className="text-lg font-bold text-emerald-700">{formatoPrecio.format(precio_oferta)}</span>
+              <span className="text-lg font-bold text-marca-400">{formatoPrecio.format(precio_oferta)}</span>
               {antes > precio_oferta && (
-                <span className="text-sm text-gray-400 line-through">{formatoPrecio.format(antes)}</span>
+                <span className="text-sm text-zinc-500 line-through">{formatoPrecio.format(antes)}</span>
               )}
             </div>
           </Link>
@@ -75,7 +76,7 @@ function CargandoOfertas() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {Array.from({ length: 4 }, (_, i) => (
-        <div key={i} className="animate-pulse h-52 rounded-xl bg-gray-100" />
+        <div key={i} className="animate-pulse h-52 rounded-xl bg-zinc-800" />
       ))}
     </div>
   );
